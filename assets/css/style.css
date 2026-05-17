@@ -1,0 +1,118 @@
+/* Custom CSS for InsightForge AI */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+    color: #E5E7EB;
+}
+
+/* Base Streamlit App Background */
+.stApp {
+    background-color: #0B1020;
+    background-image: radial-gradient(circle at top left, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+                      radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.15) 0%, transparent 40%);
+}
+
+/* Sidebar Styling */
+section[data-testid="stSidebar"] {
+    background-color: rgba(11, 16, 32, 0.7) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 24px;
+    margin-bottom: 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* Neon Text Accents */
+.neon-text-blue {
+    color: #3B82F6;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.neon-text-purple {
+    color: #8B5CF6;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6, #06B6D4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+}
+
+/* Buttons */
+.stButton>button {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(139, 92, 246, 0.8));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+}
+
+.stButton>button:hover {
+    background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* Inputs and Text Areas */
+.stTextInput>div>div>input, 
+.stTextArea>div>div>textarea,
+.stSelectbox>div>div>div {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #E5E7EB !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+}
+
+.stTextInput>div>div>input:focus, 
+.stTextArea>div>div>textarea:focus {
+    border-color: #3B82F6 !important;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Custom Metrics */
+[data-testid="stMetricValue"] {
+    color: #06B6D4;
+    font-weight: 700;
+    text-shadow: 0 0 5px rgba(6, 182, 212, 0.3);
+}
+
+/* File Uploader */
+[data-testid="stFileUploadDropzone"] {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 2px dashed rgba(59, 130, 246, 0.4);
+    border-radius: 12px;
+}
+[data-testid="stFileUploadDropzone"]:hover {
+    background-color: rgba(59, 130, 246, 0.05);
+    border-color: #3B82F6;
+}
+
+/* Hide Streamlit branding */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
