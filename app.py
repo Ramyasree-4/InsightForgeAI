@@ -31,6 +31,11 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# API Key Validation
+missing_keys = [key for key in ["OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"] if not os.getenv(key)]
+if missing_keys:
+    st.warning(f"⚠️ **Missing API Keys:** {', '.join(missing_keys)}. Please add them to your `.env` file or configure them in Settings. Some AI features may not work as expected.")
+
 # Load Custom CSS
 def load_css():
     css_path = os.path.join("assets", "css", "style.css")

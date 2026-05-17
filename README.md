@@ -26,12 +26,19 @@ pip install -r requirements.txt
 ```
 
 ### 3. Environment Variables
-Add your API keys to the `.env` file:
+To securely manage API keys, the project uses `python-dotenv`.
+
+1. Copy the example environment file:
+```bash
+cp .env.example .env
 ```
-OPENAI_API_KEY=your_key
-CLAUDE_API_KEY=your_key
-GEMINI_API_KEY=your_key
+2. Open `.env` and add your API keys:
 ```
+OPENAI_API_KEY=your_openai_key
+ANTHROPIC_API_KEY=your_anthropic_key
+GOOGLE_API_KEY=your_google_key
+```
+**Note:** Never commit the `.env` file to version control. It is already added to `.gitignore`.
 
 ### 4. Run the Application
 ```bash
@@ -40,4 +47,11 @@ streamlit run app.py
 
 ## Deployment
 This application is fully compatible with Streamlit Community Cloud.
-Simply connect your GitHub repository and set the environment variables via the Streamlit dashboard secrets management.
+1. Connect your GitHub repository.
+2. In the Streamlit dashboard, go to the app's **Settings** > **Secrets**.
+3. Add your API keys securely using the TOML format:
+```toml
+OPENAI_API_KEY="your_openai_key"
+ANTHROPIC_API_KEY="your_anthropic_key"
+GOOGLE_API_KEY="your_google_key"
+```

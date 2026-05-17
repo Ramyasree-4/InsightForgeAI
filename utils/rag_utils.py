@@ -15,7 +15,7 @@ def chunk_text(text, chunk_size=1000, overlap=200):
 
 def get_embeddings(texts):
     # Try Gemini first for free tier embeddings
-    gemini_key = os.getenv("GEMINI_API_KEY")
+    gemini_key = os.getenv("GOOGLE_API_KEY")
     if gemini_key:
         try:
             genai.configure(api_key=gemini_key)

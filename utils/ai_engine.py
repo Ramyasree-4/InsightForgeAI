@@ -7,8 +7,8 @@ import streamlit as st
 class AIEngine:
     def __init__(self):
         self.openai_key = os.getenv("OPENAI_API_KEY")
-        self.claude_key = os.getenv("CLAUDE_API_KEY")
-        self.gemini_key = os.getenv("GEMINI_API_KEY")
+        self.claude_key = os.getenv("ANTHROPIC_API_KEY")
+        self.gemini_key = os.getenv("GOOGLE_API_KEY")
         
         self.openai_client = OpenAI(api_key=self.openai_key) if self.openai_key else None
         self.claude_client = anthropic.Anthropic(api_key=self.claude_key) if self.claude_key else None
