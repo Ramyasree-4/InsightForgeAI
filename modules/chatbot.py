@@ -4,13 +4,15 @@ from utils.database import get_connection
 import uuid
 
 def render_chatbot():
-    st.markdown("<h1 class='gradient-text'>Multi-LLM Chat Assistant</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 class='gradient-text'>AI Chat Assistant (Gemini)</h1>", unsafe_allow_html=True)
+    if not __import__('os').getenv('GOOGLE_API_KEY'):
+        st.error('GOOGLE_API_KEY is missing. Please set it in Settings to enable Chat features.')
     
     col1, col2 = st.columns([1, 4])
     
     with col1:
         st.markdown("<div class='glass-card'><h4>Settings</h4></div>", unsafe_allow_html=True)
-        model_choice = st.radio("Select Model:", ["OpenAI GPT-3.5", "Claude 3 Haiku", "Gemini Pro"])
+        model_choice = st.radio("Select Model:", ["Gemini Pro"])
         
         if st.button("Clear Chat"):
             st.session_state["chat_messages"] = []
@@ -18,7 +20,7 @@ def render_chatbot():
             st.rerun()
             
     with col2:
-        if "chat_messages" not in st.session_state:
+        if not st.session_state.get("chat_messages"):
             st.session_state["chat_messages"] = []
         if "chat_session_id" not in st.session_state:
             st.session_state["chat_session_id"] = str(uuid.uuid4())
@@ -42,12 +44,7 @@ def render_chatbot():
             conn.commit()
                 
             with st.spinner("Thinking..."):
-                if "OpenAI" in model_choice:
-                    response = engine.generate_openai(prompt)
-                elif "Claude" in model_choice:
-                    response = engine.generate_claude(prompt)
-                else:
-                    response = engine.generate_gemini(prompt)
+                response = engine.generate_gemini(prompt)
                     
             st.session_state["chat_messages"].append({"role": "assistant", "content": response})
             with st.chat_message("assistant"):

@@ -31,10 +31,9 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# API Key Validation
-missing_keys = [key for key in ["OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"] if not os.getenv(key)]
-if missing_keys:
-    st.warning(f"⚠️ **Missing API Keys:** {', '.join(missing_keys)}. Please add them to your `.env` file or configure them in Settings. Some AI features may not work as expected.")
+# API Key Validation (Gemini only)
+if not os.getenv("GOOGLE_API_KEY"):
+    st.error("⚠️ GOOGLE_API_KEY is missing. Please add it to your `.env` file or configure it in Settings. Gemini-based AI features will be unavailable until you provide this key.")
 
 # Load Custom CSS
 def load_css():

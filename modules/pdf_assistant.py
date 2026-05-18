@@ -7,6 +7,9 @@ def render_pdf_assistant():
     st.markdown("<h1 class='gradient-text'>AI PDF Research Assistant</h1>", unsafe_allow_html=True)
     st.write("Upload PDFs and chat with them using Advanced RAG.")
     
+    if not __import__('os').getenv('GOOGLE_API_KEY'):
+        st.error('GOOGLE_API_KEY is missing. Please set it in Settings to enable PDF assistant features.')
+    
     col1, col2 = st.columns([1, 2])
     
     with col1:
@@ -40,7 +43,7 @@ def render_pdf_assistant():
                     
     with col2:
         st.markdown("<div class='glass-card'><h3>Chat with Document</h3></div>", unsafe_allow_html=True)
-        model_choice = st.selectbox("Select Intelligence Engine", ["Claude", "OpenAI", "Gemini"], index=0)
+        model_choice = st.selectbox("Select Intelligence Engine", ["Gemini"], index=0)
         
         if "pdf_chat_history" not in st.session_state:
             st.session_state["pdf_chat_history"] = []

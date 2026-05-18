@@ -1,77 +1,47 @@
 import os
-from openai import OpenAI
-import anthropic
 import google.generativeai as genai
 import streamlit as st
 
 class AIEngine:
     def __init__(self):
-        self.openai_key = os.getenv("OPENAI_API_KEY")
-        self.claude_key = os.getenv("ANTHROPIC_API_KEY")
+        # Only use Google Gemini going forward
         self.gemini_key = os.getenv("GOOGLE_API_KEY")
-        
-        self.openai_client = OpenAI(api_key=self.openai_key) if self.openai_key else None
-        self.claude_client = anthropic.Anthropic(api_key=self.claude_key) if self.claude_key else None
-        
         if self.gemini_key:
-            genai.configure(api_key=self.gemini_key)
-            self.gemini_model = genai.GenerativeModel('gemini-flash-latest')
-        else:
-            self.gemini_model = None
+            try:
+                genai.configure(api_key=self.gemini_key)
+            except Exception:
+                # configuration may fail in some environments; handle at call time
+                pass
 
-    def generate_openai(self, prompt, system_prompt="You are a helpful business intelligence assistant."):
-        if not self.openai_client:
-            return "OpenAI API key not configured."
+        self.model = "gemini-2.5-flash"
+
+    def generate_gemini(self, prompt, temperature=0.2, max_output_tokens=1024):
+        """Generate text using Google Gemini. Returns a friendly fallback on error."""
+        if not self.gemini_key:
+            return "Gemini API key not configured. Please set GOOGLE_API_KEY in Settings or your .env." 
         try:
-            response = self.openai_client.chat.completions.create(
-                model="gpt-3.5-turbo",
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": prompt}
-                ]
+            # Use google.generativeai simple generate call
+            response = genai.generate(model=self.model, prompt=prompt, temperature=temperature, max_output_tokens=max_output_tokens)
+            # response may be structured; attempt to extract text
+            if hasattr(response, 'text'):
+                return response.text
+            # fallback for different response shapes
+            if isinstance(response, dict):
+                # common key
+                return response.get('output', '') or response.get('content', '') or str(response)
+            return str(response)
+        except Exception as e:
+            # Friendly fallback demo response
+            demo = (
+                "(Gemini unavailable) Demo response: "
+                "I'm currently unable to reach Gemini. Here's a short example reply you can use to continue testing. "
+                "Ask me to regenerate when the API is available."
             )
-            return response.choices[0].message.content
-        except Exception as e:
-            return f"OpenAI Error: {str(e)}"
+            return f"Gemini Error: {e}\n\n{demo}"
 
-    def generate_claude(self, prompt, system_prompt="You are an expert research assistant."):
-        if not self.claude_client:
-            return "Claude API key not configured."
-        try:
-            response = self.claude_client.messages.create(
-                model="claude-3-haiku-20240307",
-                max_tokens=1000,
-                system=system_prompt,
-                messages=[
-                    {"role": "user", "content": prompt}
-                ]
-            )
-            return response.content[0].text
-        except Exception as e:
-            return f"Claude Error: {str(e)}"
-
-    def generate_gemini(self, prompt):
-        if not self.gemini_model:
-            return "Gemini API key not configured."
-        try:
-            response = self.gemini_model.generate_content(prompt)
-            return response.text
-        except Exception as e:
-            return f"Gemini Error: {str(e)}"
-            
     def generate_image(self, prompt):
-        if not self.openai_client:
-            return None, "OpenAI API key not configured."
-        try:
-            response = self.openai_client.images.generate(
-                model="dall-e-2",
-                prompt=prompt,
-                size="1024x1024",
-                n=1,
-            )
-            return response.data[0].url, None
-        except Exception as e:
-            return None, f"Image Generation Error: {str(e)}"
+        """Image generation is not available in this Gemini-only migration. Return friendly error."""
+        return None, "Image generation is disabled in this Gemini-only version. Configure an image API or use local assets."
 
 # Singleton instance for easy import
 engine = AIEngine()

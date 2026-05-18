@@ -4,7 +4,9 @@ from utils.database import get_connection
 
 def render_business_ai():
     st.markdown("<h1 class='gradient-text'>Business Intelligence Engine</h1>", unsafe_allow_html=True)
-    st.write("Generate strategic reports using OpenAI GPT's advanced reasoning.")
+    st.write("Generate strategic reports using Gemini's advanced reasoning.")
+    if not __import__('os').getenv('GOOGLE_API_KEY'):
+        st.error('GOOGLE_API_KEY is missing. Please set it in Settings to enable Business AI features.')
     
     col1, col2 = st.columns([1, 2])
     
@@ -23,8 +25,7 @@ def render_business_ai():
             else:
                 with st.spinner(f"Generating {report_type}..."):
                     prompt = f"Act as a top-tier business consultant. Create a detailed {report_type} for '{company_name}' operating in the '{industry}' industry. Use bullet points and professional language. Provide strategic recommendations at the end."
-                    
-                    report_content = engine.generate_openai(prompt)
+                    report_content = engine.generate_gemini(prompt)
                     
                     st.markdown(f"<div class='glass-card'><h3>{report_type}</h3></div>", unsafe_allow_html=True)
                     st.markdown(report_content)

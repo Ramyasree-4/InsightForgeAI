@@ -7,6 +7,8 @@ import re
 def render_sentiment():
     st.markdown("<h1 class='gradient-text'>Sentiment Analysis Engine</h1>", unsafe_allow_html=True)
     st.write("Analyze customer reviews, feedback, and text for sentiment and emotion.")
+    if not __import__('os').getenv('GOOGLE_API_KEY'):
+        st.error('GOOGLE_API_KEY is missing. Please set it in Settings to enable Sentiment Analysis.')
     
     col1, col2 = st.columns([1, 1])
     

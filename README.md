@@ -1,57 +1,48 @@
-# InsightForge AI
+# InsightForge AI (Gemini-only)
 
-InsightForge AI is a complete enterprise-level Generative AI SaaS application.
+InsightForge AI is a Streamlit application that uses Google Gemini as the sole LLM backend.
 
 ## Features
-- **Dark Neon UI & Glassmorphism**: Stunning visual aesthetics for a premium feel.
-- **Multi-LLM Integration**: Seamless routing between OpenAI GPT, Claude 3, and Google Gemini.
-- **AI PDF Research Assistant**: Advanced RAG pipeline for chatting with multiple documents.
-- **Dataset Intelligence**: Upload datasets, auto-generate interactive Plotly dashboards, and get AI insights.
-- **Business Intelligence**: Generate SWOT analyses, market reports, and competitor intelligence.
-- **Sentiment Analysis**: NLP-powered sentiment scoring and emotion detection.
-- **AI Image Studio**: Professional asset generation using DALL-E 3.
-- **AI Presentation Generator**: Automated slide outlines and content.
+- Dark Neon UI & Glassmorphism
+- Google Gemini integration (single LLM)
+- AI PDF Research Assistant (RAG)
+- Dataset Intelligence and interactive dashboards
+- Business Intelligence report generator
+- Sentiment Analysis
+- AI Presentation Generator
+- AI Image Studio (local/image features)
 
-## Setup Instructions
-
-### 1. Create a Virtual Environment (Optional but recommended)
+## Setup
+1. Create and activate a virtual environment (recommended):
 ```bash
 python -m venv venv
-source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+# On macOS/Linux
+source venv/bin/activate
+# On Windows
+venv\Scripts\activate
 ```
-
-### 2. Install Dependencies
+2. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
-
-### 3. Environment Variables
-To securely manage API keys, the project uses `python-dotenv`.
-
-1. Copy the example environment file:
+3. Configure environment variables:
 ```bash
 cp .env.example .env
+# edit .env and set:
+# GOOGLE_API_KEY=your_google_api_key
 ```
-2. Open `.env` and add your API keys:
-```
-OPENAI_API_KEY=your_openai_key
-ANTHROPIC_API_KEY=your_anthropic_key
-GOOGLE_API_KEY=your_google_key
-```
-**Note:** Never commit the `.env` file to version control. It is already added to `.gitignore`.
 
-### 4. Run the Application
+4. Run locally:
 ```bash
 streamlit run app.py
 ```
 
-## Deployment
-This application is fully compatible with Streamlit Community Cloud.
-1. Connect your GitHub repository.
-2. In the Streamlit dashboard, go to the app's **Settings** > **Secrets**.
-3. Add your API keys securely using the TOML format:
+## Streamlit Cloud / Deployment
+- Add `GOOGLE_API_KEY` to your app secrets in the Streamlit dashboard (Settings → Secrets) using TOML:
 ```toml
-OPENAI_API_KEY="your_openai_key"
-ANTHROPIC_API_KEY="your_anthropic_key"
 GOOGLE_API_KEY="your_google_key"
 ```
+
+## Notes
+- If `GOOGLE_API_KEY` is missing, the app shows friendly Streamlit errors and modules provide demo fallback responses when Gemini is unavailable.
+- Do not commit your `.env` file to version control.

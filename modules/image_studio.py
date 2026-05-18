@@ -49,7 +49,7 @@ def render_image_studio():
                 progress_bar = st.progress(0)
                 status_text = st.empty()
                 
-                status_text.text("Connecting to DALL-E 3...")
+                status_text.text("Connecting to Image generation service...")
                 progress_bar.progress(25)
                 
                 enhanced_prompt = f"{prompt}. Category: {category}. Style: High quality, modern, professional, enterprise software aesthetic, dark mode compatible."
